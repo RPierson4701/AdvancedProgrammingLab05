@@ -66,7 +66,8 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
             "None",
             "Little",
             "Regular",
-            "Large"
+            "Large",
+            "Hungry Busload"
     };
 
     // peanut preferences: same idea, but these will correspond to values
