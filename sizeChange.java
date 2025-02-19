@@ -68,16 +68,26 @@ public class sizeChange implements Runnable, ItemListener
     @Override
     public void itemStateChanged(ItemEvent e){
         if (resizeLabel.getSelectedItem().equals("Medium")){
-            System.out.println("Medium");
             outerText.setFont(med);
         }
         else if (resizeLabel.getSelectedItem().equals("Large")){
-            System.out.println("Large");
             outerText.setFont(lg);
         }
         else{
-            System.out.println("Small");
             outerText.setFont(small);
         }
+    }
+    
+    /**
+     * main method to construct our object and launch a thread
+     * to run it.
+     * 
+     * @param args not used
+     */
+    public static void main(String args[]) {
+
+        // The main method is responsible for creating a thread that
+        // will construct and show the graphical user interface.
+        javax.swing.SwingUtilities.invokeLater(new sizeChange());
     }
 }
