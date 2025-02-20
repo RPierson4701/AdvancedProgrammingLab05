@@ -47,15 +47,19 @@ public class RecolorLabel implements Runnable, ChangeListener {
         
 
         //Construct sliders with correct range (0-255)
-        redSlider = new JSlider(0, 255, 0);
-        greenSlider = new JSlider(0, 255, 0);
-        blueSlider = new JSlider(0, 255, 0);
+        redSlider = new JSlider(0, 255, 255);
+        greenSlider = new JSlider(0, 255, 255);
+        blueSlider = new JSlider(0, 255, 255);
 
         redSlider.addChangeListener(this);
+        greenSlider.addChangeListener(this);
+        blueSlider.addChangeListener(this);
 
         //Add sliders to frame
         colorizePanel.add(redSlider);
+
         colorizePanel.add(greenSlider);
+
         colorizePanel.add(blueSlider);
 
         //Add panel to frame and make window visible
@@ -67,11 +71,16 @@ public class RecolorLabel implements Runnable, ChangeListener {
     public void stateChanged(ChangeEvent e){
         
         //Creates placeholders to store color values
-        redVal = redSlider.getValue();
-        greenVal = greenSlider.getValue();
-        blueVal = blueSlider.getValue();
-
-        outerText.setForeground(new Color(redVal, blueVal, greenVal));
+        if (!redSlider.getValueIsAdjusting()){
+            redVal = redSlider.getValue();
+        }
+        if (!greenSlider.getValueIsAdjusting()){
+            greenVal = greenSlider.getValue();
+        }
+        if (!blueSlider.getValueIsAdjusting()){
+            blueVal = blueSlider.getValue();
+        }
+        outerText.setForeground(new Color(redVal, greenVal, blueVal));
     }
     public static void main(String[] args){
         // The main method is responsible for creating a thread that
