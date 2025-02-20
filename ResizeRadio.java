@@ -11,9 +11,8 @@ import javax.swing.event.*;
  * @author Riley Pierson and Gavin Clark
  * @version 2/19/2025
  */
-public class ResizeRadio implements Runnable //, ItemListener
+public class ResizeRadio implements Runnable, ActionListener
 {
-    private JRadioButton[] resizeLabel;
     private JRadioButton smallButton, medButton, lgButton;
     private JLabel outerText;
     private String textToChange;
@@ -39,7 +38,6 @@ public class ResizeRadio implements Runnable //, ItemListener
         
         //Labels that will resize the text
         ButtonGroup sizeRadio = new ButtonGroup();
-        resizeLabel = new JRadioButton[3];
 
         // "Small" size button
         smallButton = new JRadioButton("Small");
@@ -57,7 +55,9 @@ public class ResizeRadio implements Runnable //, ItemListener
         resizePanel.add(lgButton);
         
         //Listen for user to adjust size
-        //smallButton.addActionListener(this); BRING THIS BACK
+        smallButton.addActionListener(this);
+        medButton.addActionListener(this);
+        lgButton.addActionListener(this);
         
         //Adding our radio buttons to the frame
         frame.add(resizePanel);
@@ -77,8 +77,15 @@ public class ResizeRadio implements Runnable //, ItemListener
      * @param e the ItemEvent that trigged the method call
      */
     public void actionPerformed(ActionEvent e){
-        if (e.getActionCommand().equals("Small")){
-
+        String actionCommand = e.getActionCommand();
+        if (actionCommand.equals("Medium")){
+            outerText.setFont(med);
+        }
+        else if (actionCommand.equals("Large")){
+            outerText.setFont(lg);
+        }
+        else if (actionCommand.equals("Small")){
+            outerText.setFont(small);
         }
     }
     
