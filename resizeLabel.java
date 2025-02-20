@@ -11,7 +11,7 @@ import javax.swing.event.*;
  * @author Riley Pierson and Gavin Clark
  * @version 2/19/2025
  */
-public class sizeChange implements Runnable, ItemListener
+public class resizeLabel implements Runnable, ItemListener
 {
     private JComboBox<String> resizeLabel;
     private JLabel outerText;
