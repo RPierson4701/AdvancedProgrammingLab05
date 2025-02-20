@@ -6,10 +6,10 @@ import javax.swing.event.*;
 
 /**
  * The size of the word "Text" is resized based on the
- * selection chosen by the user in a dropdown menu.
+ * selection chosen by the user in a radio button menu.
  *
  * @author Riley Pierson and Gavin Clark
- * @version 2/19/2025
+ * @version 2/20/2025
  */
 public class ResizeLabel implements Runnable, ItemListener
 {
