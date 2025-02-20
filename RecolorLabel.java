@@ -23,6 +23,7 @@ public class RecolorLabel implements Runnable, ChangeListener {
     private JLabel blueText;
     private String textToChange;
     private JPanel colorizePanel;
+    private JPanel colorNumPanel;
     private int redVal;
     private int greenVal;
     private int blueVal;
@@ -39,6 +40,7 @@ public class RecolorLabel implements Runnable, ChangeListener {
         textToChange = "Text";
         outerText = new JLabel(textToChange);
         colorizePanel.add(outerText);
+
         
         //Constructs labels for the sliders
         redText = new JLabel("Red: " + redVal);
@@ -62,9 +64,19 @@ public class RecolorLabel implements Runnable, ChangeListener {
 
         colorizePanel.add(blueSlider);
 
+        colorNumPanel = new JPanel(new GridLayout(3, 1));
+
+        // Adding the text component to the colorNumPanel
+        colorNumPanel.add(redText, BorderLayout.CENTER);
+        colorNumPanel.add(greenText, BorderLayout.CENTER);
+        colorNumPanel.add(blueText, BorderLayout.CENTER);
+
+        colorizePanel.add(colorNumPanel);
+
         //Add panel to frame and make window visible
         frame.add(colorizePanel);
         frame.pack();
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
     }
 
@@ -81,6 +93,9 @@ public class RecolorLabel implements Runnable, ChangeListener {
             blueVal = blueSlider.getValue();
         }
         outerText.setForeground(new Color(redVal, greenVal, blueVal));
+        redText.setText("red: " + redVal);
+        greenText.setText("green: " + greenVal);
+        blueText.setText("blue: " + blueVal);
     }
     public static void main(String[] args){
         // The main method is responsible for creating a thread that
