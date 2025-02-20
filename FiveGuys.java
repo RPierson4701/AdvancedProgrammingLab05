@@ -4,7 +4,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
-import java.awt.Font;
 
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
@@ -67,6 +66,7 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
             "None",
             "Little",
             "Regular",
+            "Large"
             "Large",
             "Hungry Busload"
     };
@@ -92,7 +92,7 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
     private JSlider peanutSlider;
     private JLabel peanutLabel;
     private JButton addButton, clearButton;
-    
+
     @Override
     public void run() {
         // set up the GUI "look and feel" which should match
@@ -152,7 +152,7 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
         name = new JTextField("", 10);
         namePanel.add(name);
         orderPanel.add(namePanel);
-        
+
         // burger order
         JPanel burgerPanel = new JPanel();
         burgerPanel.add(new JLabel("Burger:"));
@@ -160,7 +160,6 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
 
         // a JComboBox to select the number of beef patties on our burger
         // and "No burger" if none is ordered
-        
         burgerMenu = new JComboBox<String>();
         burgerMenu.addItem("No Burger");
         burgerMenu.addItem("1 Patty");
@@ -192,7 +191,7 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
         JPanel friesPanel = new JPanel();
         friesPanel.add(new JLabel("Fries:"));
         orderPanel.add(friesPanel);
-        statusPanel.add(orderPanel);
+
         // just for something different, we'll create radio buttons for the french fry
         // sizes - by adding the radio buttons to this same button group, we are
         // ensuring
@@ -263,13 +262,10 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
 
         framePanel.add(buttonPanel, BorderLayout.SOUTH);
         // display the window we've created
-        
-        
-        
+        frame.pack();
+        frame.setVisible(true);
     }
-    
-    
-    
+
     /**
      * Method to be called when the state of our "None" radio button changes.
      * 
@@ -278,9 +274,8 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
      * @param e the ItemEvent that trigged the method call
      */
     public void itemStateChanged(ItemEvent e) {
-        
+
         cajunOption.setEnabled(!frySizeButtons[0].isSelected());
-    
     }
 
     /**
@@ -306,6 +301,7 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
      * @param e the ActionEvent that triggered the method call
      */
     public void actionPerformed(ActionEvent e) {
+
         // first check if it's the JComboBox selection changing
         if (e.getSource() == burgerMenu) {
             // we want to enable the burger option buttons if "No Burger" is
@@ -410,4 +406,5 @@ public class FiveGuys implements Runnable, ActionListener, ItemListener, ChangeL
         // will construct and show the graphical user interface.
         javax.swing.SwingUtilities.invokeLater(new FiveGuys());
     }
+
 }
