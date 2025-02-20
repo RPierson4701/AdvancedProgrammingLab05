@@ -12,7 +12,7 @@ import javax.swing.event.*;
  * @version 2/20/2025
  */
 
-public class RecolorLabel implements Runnable, ActionListener {
+public class RecolorSpinner implements Runnable, ChangeListener {
     
     private JSpinner redSpinner;
     private JSpinner greenSpinner;
@@ -49,13 +49,13 @@ public class RecolorLabel implements Runnable, ActionListener {
         
 
         //Construct spinners with correct range (0-255)
-        redSpinner = new JSpinner(255, 0, 255, 1);
-        greenSpinner = new JSpinner(255, 0, 255, 1);
-        blueSpinner = new JSpinner(255, 0, 255, 1);
+        redSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 255, 1));
+        greenSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 255, 1));
+        blueSpinner = new JSpinner(new SpinnerNumberModel(0, 0, 255, 1));
 
-        redSlider.addChangeListener(this);
-        greenSlider.addChangeListener(this);
-        blueSlider.addChangeListener(this);
+        redSpinner.addChangeListener(this);
+        greenSpinner.addChangeListener(this);
+        blueSpinner.addChangeListener(this);
 
         //Add sliders to frame
         colorizePanel.add(redSpinner);
@@ -80,18 +80,12 @@ public class RecolorLabel implements Runnable, ActionListener {
         frame.setVisible(true);
     }
 
-    public void actionPerformed(ActionEvent e){
+    public void stateChanged(ChangeEvent e){
         
         //Creates placeholders to store color values
-        if (!redSpinner.getValueIsAdjusting()){
-            redVal = Spinner.getValue();
-        }
-        if (!greenSpinner.getValueIsAdjusting()){
-            greenVal = greenSpinner.getValue();
-        }
-        if (!blueSpinner.getValueIsAdjusting()){
-            blueVal = blueSpinner.getValue();
-        }
+        redVal = (Integer) redSpinner.getValue();
+        greenVal = (Integer) greenSpinner.getValue();
+        blueVal = (Integer) blueSpinner.getValue();
         outerText.setForeground(new Color(redVal, greenVal, blueVal));
         redText.setText("red: " + redVal);
         greenText.setText("green: " + greenVal);
