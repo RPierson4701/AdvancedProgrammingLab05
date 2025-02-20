@@ -11,7 +11,7 @@ import javax.swing.event.*;
  * @author Riley Pierson and Gavin Clark
  * @version 2/19/2025
  */
-public class resizeLabel implements Runnable, ItemListener
+public class ResizeLabel implements Runnable, ItemListener
 {
     private JComboBox<String> resizeLabel;
     private JLabel outerText;
@@ -89,6 +89,6 @@ public class resizeLabel implements Runnable, ItemListener
 
         // The main method is responsible for creating a thread that
         // will construct and show the graphical user interface.
-        javax.swing.SwingUtilities.invokeLater(new sizeChange());
+        javax.swing.SwingUtilities.invokeLater(new ResizeLabel());
     }
 }
