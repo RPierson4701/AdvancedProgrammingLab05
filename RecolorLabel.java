@@ -52,7 +52,7 @@ public class RecolorLabel implements Runnable, ChangeListener {
         frame.setVisible(true);
     }
 
-    public void stateChanged(ItemEvent e){
+    public void stateChanged(ChangeEvent e){
         
         //Creates placeholders to store color values
         int redVal;
@@ -65,6 +65,8 @@ public class RecolorLabel implements Runnable, ChangeListener {
         outerText.setForeground(new Color(redVal, blueVal, greenVal));
     }
     public static void main(String[] args){
-
+        // The main method is responsible for creating a thread that
+        // will construct and show the graphical user interface.
+        javax.swing.SwingUtilities.invokeLater(new RecolorLabel());
     }
 }
