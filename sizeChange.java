@@ -5,7 +5,8 @@ import javax.swing.*;
 import javax.swing.event.*;
 
 /**
- * Write a description of class sizeChange here.
+ * The size of the word "Text" is resized based on the
+ * selection chosen by the user in a dropdown menu.
  *
  * @author Riley Pierson and Gavin Clark
  * @version 2/19/2025
@@ -79,7 +80,7 @@ public class sizeChange implements Runnable, ItemListener
     }
     
     /**
-     * main method to construct our object and launch a thread
+     * Main method to construct our object and launch a thread
      * to run it.
      * 
      * @param args not used
