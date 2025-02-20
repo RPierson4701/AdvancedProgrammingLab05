@@ -18,8 +18,14 @@ public class RecolorLabel implements Runnable, ChangeListener {
     private JSlider greenSlider;
     private JSlider blueSlider;
     private JLabel outerText;
+    private JLabel redText;
+    private JLabel greenText;
+    private JLabel blueText;
     private String textToChange;
     private JPanel colorizePanel;
+    private int redVal;
+    private int greenVal;
+    private int blueVal;
     
     public void run(){
         //Outer Frame instatiation
@@ -33,6 +39,12 @@ public class RecolorLabel implements Runnable, ChangeListener {
         textToChange = "Text";
         outerText = new JLabel(textToChange);
         colorizePanel.add(outerText);
+        
+        //Constructs labels for the sliders
+        redText = new JLabel("Red: " + redVal);
+        greenText = new JLabel("Green: " + greenVal);
+        blueText = new JLabel("Blue: " + blueVal);
+        
 
         //Construct sliders with correct range (0-255)
         redSlider = new JSlider(0, 255, 0);
@@ -55,9 +67,6 @@ public class RecolorLabel implements Runnable, ChangeListener {
     public void stateChanged(ChangeEvent e){
         
         //Creates placeholders to store color values
-        int redVal;
-        int greenVal;
-        int blueVal;
         redVal = redSlider.getValue();
         greenVal = greenSlider.getValue();
         blueVal = blueSlider.getValue();
