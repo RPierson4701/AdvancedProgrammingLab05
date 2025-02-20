@@ -11,9 +11,10 @@ import javax.swing.event.*;
  * @author Riley Pierson and Gavin Clark
  * @version 2/19/2025
  */
-public class ResizeRadio implements Runnable, ItemListener
+public class ResizeRadio implements Runnable //, ItemListener
 {
-    private JComboBox<String> resizeLabel;
+    private JRadioButton[] resizeLabel;
+    private JRadioButton smallButton, medButton, lgButton;
     private JLabel outerText;
     private String textToChange;
     private JPanel resizePanel;
@@ -37,19 +38,28 @@ public class ResizeRadio implements Runnable, ItemListener
         resizePanel.add(outerText);
         
         //Labels that will resize the text
-        resizeLabel = new JComboBox<String>();
-        resizeLabel.addItem("Small");
-        resizeLabel.addItem("Medium");
-        resizeLabel.addItem("Large");
-        resizeLabel.setSelectedItem("Small"); 
+        ButtonGroup sizeRadio = new ButtonGroup();
+        resizeLabel = new JRadioButton[3];
+
+        // "Small" size button
+        smallButton = new JRadioButton("Small");
+        sizeRadio.add(smallButton);
+        resizePanel.add(smallButton);
+        
+        // "Mediuum" size button
+        medButton = new JRadioButton("Medium");
+        sizeRadio.add(medButton);
+        resizePanel.add(medButton);
+
+        // "Large" size button
+        lgButton = new JRadioButton("Large");
+        sizeRadio.add(lgButton);
+        resizePanel.add(lgButton);
         
         //Listen for user to adjust size
-        //resizeLabel.addActionListener(this);
-        resizeLabel.addItemListener(this);
+        //smallButton.addActionListener(this); BRING THIS BACK
         
-        //Adding labels to drop down panel
-        resizePanel.add(resizeLabel);
-        //Adding our resizePanel to the order panel to appear with rest of options
+        //Adding our radio buttons to the frame
         frame.add(resizePanel);
         
         //Fonts for our sizeChanged method
@@ -66,16 +76,9 @@ public class ResizeRadio implements Runnable, ItemListener
      * 
      * @param e the ItemEvent that trigged the method call
      */
-    @Override
-    public void itemStateChanged(ItemEvent e){
-        if (resizeLabel.getSelectedItem().equals("Medium")){
-            outerText.setFont(med);
-        }
-        else if (resizeLabel.getSelectedItem().equals("Large")){
-            outerText.setFont(lg);
-        }
-        else{
-            outerText.setFont(small);
+    public void actionPerformed(ActionEvent e){
+        if (e.getActionCommand().equals("Small")){
+
         }
     }
     
@@ -89,6 +92,6 @@ public class ResizeRadio implements Runnable, ItemListener
 
         // The main method is responsible for creating a thread that
         // will construct and show the graphical user interface.
-        javax.swing.SwingUtilities.invokeLater(new sizeChange());
+        javax.swing.SwingUtilities.invokeLater(new ResizeRadio());
     }
 }
