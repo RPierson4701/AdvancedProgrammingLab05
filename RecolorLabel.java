@@ -1,0 +1,70 @@
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import javax.swing.*;
+import javax.swing.event.*;
+
+/**
+ * This program uses 3 sliders to variably recolor
+ * a label, showing the RGB values of the color being used
+ * 
+ * @author Gavin Clark and Riley Pierson
+ * @version 2/20/2025
+ */
+
+public class RecolorLabel implements Runnable, ChangeListener {
+    
+    private JSlider redSlider;
+    private JSlider greenSlider;
+    private JSlider blueSlider;
+    private JLabel outerText;
+    private String textToChange;
+    private JPanel colorizePanel;
+    
+    public void run(){
+        //Outer Frame instatiation
+        JFrame.setDefaultLookAndFeelDecorated(true);
+        JFrame frame = new JFrame();
+        frame.setPreferredSize(new Dimension(800, 425));
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        //Create panel and add text
+        colorizePanel = new JPanel();
+        textToChange = "Text";
+        outerText = new JLabel(textToChange);
+        colorizePanel.add(outerText);
+
+        //Construct sliders with correct range (0-255)
+        redSlider = new JSlider(0, 255, 0);
+        greenSlider = new JSlider(0, 255, 0);
+        blueSlider = new JSlider(0, 255, 0);
+
+        redSlider.addChangeListener(this);
+
+        //Add sliders to frame
+        colorizePanel.add(redSlider);
+        colorizePanel.add(greenSlider);
+        colorizePanel.add(blueSlider);
+
+        //Add panel to frame and make window visible
+        frame.add(colorizePanel);
+        frame.pack();
+        frame.setVisible(true);
+    }
+
+    public void stateChanged(ItemEvent e){
+        
+        //Creates placeholders to store color values
+        int redVal;
+        int greenVal;
+        int blueVal;
+        redVal = redSlider.getValue();
+        greenVal = greenSlider.getValue();
+        blueVal = blueSlider.getValue();
+
+        outerText.setForeground(new Color(redVal, blueVal, greenVal));
+    }
+    public static void main(String[] args){
+
+    }
+}
